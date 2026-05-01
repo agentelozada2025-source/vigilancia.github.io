@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisión San Martín - PAE</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f1f5f9; display: flex; justify-content: center; padding: 15px; margin: 0; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 500px; border-top: 5px solid #2563eb; }
+        h2 { color: #1e293b; text-align: center; margin-top: 0; font-size: 1.1em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 4px; font-weight: 600; color: #475569; font-size: 0.75em; text-transform: uppercase; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 0.9em; transition: 0.2s; }
+        input:focus { border-color: #2563eb; outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        input[readonly] { background-color: #f8fafc; color: #64748b; font-style: italic; }
+        .btn-submit { width: 100%; padding: 14px; background-color: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1em; font-weight: bold; margin-top: 15px; width: 100%; }
+        .btn-view { display: block; width: 100%; padding: 12px; background-color: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9em; font-weight: bold; text-align: center; text-decoration: none; margin-top: 10px; transition: background 0.2s; }
+        .btn-view:hover { background-color: #059669; }
+        .btn-submit:disabled { background-color: #94a3b8; }
+        #loading-overlay { text-align: center; color: #2563eb; font-weight: bold; font-size: 0.85em; margin-bottom: 15px; border: 1px dashed #2563eb; padding: 8px; border-radius: 6px; background: #eff6ff; }
+        .footer { text-align: center; margin-top: 25px; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+        .footer-name { font-size: 0.75em; font-weight: bold; color: #1e293b; text-transform: uppercase; margin: 0; }
+        .footer-role { font-size: 0.65em; color: #64748b; margin-top: 4px; line-height: 1.2; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Registro de Supervisión</h2>
+    <div id="loading-overlay">Sincronizando 2790 registros de IIEE...</div>
+    
+    <form id="supervisionForm">
+        <div class="form-group">
+            <label>Código Modular</label>
+            <input type="text" id="codigoModular" name="codigoModular" list="codigosList" placeholder="Escriba para buscar..." required>
+            <datalist id="codigosList"></datalist>
+        </div>
+
+        <div class="form-group"><label>Provincia</label><input type="text" id="provincia" name="provincia" readonly></div>
+        <div class="form-group"><label>Distrito</label><input type="text" id="distrito" name="distrito" readonly></div>
+        <div class="form-group"><label>Centro Poblado</label><input type="text" id="centroPoblado" name="centroPoblado" readonly></div>
+        <div class="form-group"><label>Institución Educativa</label><input type="text" id="nombreIIEE" name="nombreIIEE" readonly></div>
+        <div class="form-group"><label>Dirección</label><input type="text" id="direccion" name="direccion" readonly></div>
+        <div class="form-group"><label>Nivel</label><input type="text" id="nivel" name="nivel" readonly></div>
+        <div class="form-group"><label>Usuarios</label><input type="text" id="usuarios" name="usuarios" readonly></div>
+        <div class="form-group"><label>Item</label><input type="text" id="item" name="item" readonly></div>
+
+        <hr style="border: 0.5px solid #e2e8f0; margin: 20px 0;">
+
+        <div class="form-group"><label>Fecha Supervisión</label><input type="date" name="fechaSupervision" required></div>
+        <div class="form-group">
+            <label>¿Aplicó Ficha de Infraestructura?</label>
+            <select name="aplicoFichaInfra" required>
+                <option value="">¿Se aplicó?</option>
+                <option value="SÍ">SÍ</option>
+                <option value="NO">NO</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nombre del Monitor / AGL</label>
+            <select name="nombreAGL" required>
+                <option value="">Seleccione Monitor...</option>
+                <option value="ABNER SEGUNDO LESCANO PACHAMORA">ABNER SEGUNDO LESCANO PACHAMORA</option>
+                <option value="CARLOS CASIQUE ROJAS">CARLOS CASIQUE ROJAS</option>
+                <option value="CESAR HUMBERTO RUCOBA REATEGUI">CESAR HUMBERTO RUCOBA REATEGUI</option>
+                <option value="CHABELY CAMACHO SERRANO">CHABELY CAMACHO SERRANO</option>
+                <option value="DAVID RUBEN ORTIZ DAMIANO">DAVID RUBEN ORTIZ DAMIANO</option>
+                <option value="DIANA FIORELLA CORAS HUAMAN">DIANA FIORELLA CORAS HUAMAN</option>
+                <option value="DIANNEY JUDIT LUERA ARELLANO">DIANNEY JUDIT LUERA ARELLANO</option>
+                <option value="EDGAR AREVALO PINCHI">EDGAR AREVALO PINCHI</option>
+                <option value="EDUARDO PEÑA MUÑOZ">EDUARDO PEÑA MUÑOZ</option>
+                <option value="EDWIN ALEJANDRO SAAVEDRA GRANDEZ">EDWIN ALEJANDRO SAAVEDRA GRANDEZ</option>
+                <option value="ELENA ROXANA JAUREGUI MARTINEZ">ELENA ROXANA JAUREGUI MARTINEZ</option>
+                <option value="ELVA GONZALES PINEDO">ELVA GONZALES PINEDO</option>
+                <option value="ERIKA VIDID VELA FLORES">ERIKA VIDID VELA FLORES</option>
+                <option value="GRELTE EVELIN ARANDA FASANANDO">GRELTE EVELIN ARANDA FASANANDO</option>
+                <option value="HANOVER MIGUEL PAREDES AREVALO">HANOVER MIGUEL PAREDES AREVALO</option>
+                <option value="HEIDY RUIZ PEREA">HEIDY RUIZ PEREA</option>
+                <option value="HENRY POZZI BARDALEZ">HENRY POZZI BARDALEZ</option>
+                <option value="JORGE ARTEMIO FASANANDO AMACIFUEN">JORGE ARTEMIO FASANANDO AMACIFUEN</option>
+                <option value="JUAN CARLOS DIAZ GARCIA">JUAN CARLOS DIAZ GARCIA</option>
+                <option value="LEONARDO MIGUEL AGUILAR RIOS">LEONARDO MIGUEL AGUILAR RIOS</option>
+                <option value="LUIS EDGAR MESTANZA MAAVER">LUIS EDGAR MESTANZA MAAVER</option>
+                <option value="MARCO NAVARRETE YABAR">MARCO NAVARRETE YABAR</option>
+                <option value="MARILU ZAVALETA SANDOVAL">MARILU ZAVALETA SANDOVAL</option>
+                <option value="MAX HENRY SAAVEDRA HIDALGO">MAX HENRY SAAVEDRA HIDALGO</option>
+                <option value="MIRIAM OFELIA APONTE PEREZ">MIRIAM OFELIA APONTE PEREZ</option>
+                <option value="NILDA MARLENI VÁSQUEZ QUISPE">NILDA MARLENI VÁSQUEZ QUISPE</option>
+                <option value="OSCAR OMAR PIZARRO TRIGOSO">OSCAR OMAR PIZARRO TRIGOSO</option>
+                <option value="OSCAR VEGA SANCHEZ">OSCAR VEGA SANCHEZ</option>
+                <option value="OSWALDO MALDONADO ALVARADO">OSWALDO MALDONADO ALVARADO</option>
+                <option value="RAFAEL BERNARDO ESCUDERO CHONG">RAFAEL BERNARDO ESCUDERO CHONG</option>
+                <option value="REINER VELA ISUIZA">REINER VELA ISUIZA</option>
+                <option value="RONALD VELA PORTOCARRERO">RONALD VELA PORTOCARRERO</option>
+                <option value="ROSITA GLORIA REYES NORIEGA">ROSITA GLORIA REYES NORIEGA</option>
+                <option value="SALLY VIVIANA SANCHEZ TORRES">SALLY VIVIANA SANCHEZ TORRES</option>
+                <option value="ZOILA ISABEL VILLACORTA CHAVEZ">ZOILA ISABEL VILLACORTA CHAVEZ</option>
+            </select>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">GUARDAR REGISTRO</button>
+    </form>
+
+    <hr style="border: 0.5px solid #e2e8f0; margin: 20px 0;">
+    
+    <a href="https://docs.google.com/spreadsheets/d/13Ujoo8BNI71kumOQLF66htjG09NweDTxzo7S9AKqYmU/edit?gid=0#gid=0" target="_blank" class="btn-view">
+        🔍 VISUALIZAR REGISTROS (EXCEL)
+    </a>
+
+    <div class="footer">
+        <p class="footer-name">Elaborado por: Ing. Jhon Carlos Lozada Monsalve</p>
+        <p class="footer-role">(Especialista Responsable de Supervisión, Seguimiento y Vigilancia)</p>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx9a4RF7AS0T5NDQZ6HRy1sVwzY9MfBJaWBAzZIys4whg0E4oNl3qSx1EYgAblb84hj/exec';
+    let dbIIEE = {};
+
+    window.onload = async () => {
+        const overlay = document.getElementById('loading-overlay');
+        try {
+            const response = await fetch(SCRIPT_URL);
+            dbIIEE = await response.json();
+            const datalist = document.getElementById('codigosList');
+            const fragment = document.createDocumentFragment(); 
+            Object.keys(dbIIEE).forEach(code => {
+                const option = document.createElement('option');
+                option.value = code;
+                fragment.appendChild(option);
+            });
+            datalist.appendChild(fragment);
+            overlay.style.display = 'none';
+        } catch (e) {
+            overlay.textContent = 'Error de sincronización.';
+            overlay.style.color = '#dc2626';
+        }
+    };
+
+    document.getElementById('codigoModular').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (dbIIEE[val]) {
+            const info = dbIIEE[val];
+            document.getElementById('provincia').value = info.provincia || "";
+            document.getElementById('distrito').value = info.distrito || "";
+            document.getElementById('centroPoblado').value = info.centroPoblado || "";
+            document.getElementById('nombreIIEE').value = info.nombreIIEE || "";
+            document.getElementById('direccion').value = info.direccion || "";
+            document.getElementById('nivel').value = info.nivel || "";
+            document.getElementById('usuarios').value = info.usuarios || "";
+            document.getElementById('item').value = info.item || "";
+        }
+    });
+
+    document.getElementById('supervisionForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+        try {
+            await fetch(SCRIPT_URL, { 
+                method: 'POST', 
+                body: new URLSearchParams(new FormData(e.target)), 
+                mode: 'no-cors' 
+            });
+            alert('¡Supervisión registrada correctamente!');
+            e.target.reset();
+        } catch (err) {
+            alert('Error al guardar el registro.');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'GUARDAR REGISTRO';
+        }
+    };
+</script>
+
+</body>
+</html>
